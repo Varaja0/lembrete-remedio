@@ -31,6 +31,8 @@ O app não está na App Store. Ele é instalado com o **SideStore**, usando um A
 > 3. No SideStore: **Settings > User Customizations > EMProxy (WireGuard) Server** ligado. Feche e abra o SideStore de novo.
 > 4. No SideStore: **Settings > Developer Options > Start EMProxy**.
 > 5. No WireGuard, ligue o túnel do SideStore. Para ele ficar sempre ligado, edite o túnel e ative **Sob Demanda** em Wi-Fi e Celular.
+> 6. No SideStore: **Settings > Connection Config**, desligue **Use Local VPN** e preencha **Device IP** `10.7.0.1` (é o "Allowed IPs" do túnel no WireGuard, não o "Addresses") e **RemotePair Port** `49152`. Toque em **Confirm**.
+> 7. Para instalar ou renovar: **Settings > Developer Options > Start EMProxy** e, sem sair do SideStore, faça a instalação.
 >
 > Daqui em diante, onde este guia diz "LocalDevVPN conectado", leia "túnel do WireGuard ligado".
 
