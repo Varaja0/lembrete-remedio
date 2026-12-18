@@ -17,6 +17,11 @@ targets:
     platform: iOS
     sources:
       - Remedio
+    # vai num Info.plist gerado pelo XcodeGen (mesclado com o gerado pelo Xcode).
+    info:
+      path: Support/Info.plist
+      properties:
+        NSAlarmKitUsageDescription: "O app toca um alarme na hora de tomar o seu remédio."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gabriel.remedio
@@ -25,4 +30,3 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: "Remedio"
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
-        INFOPLIST_KEY_NSAlarmKitUsageDescription: "O app toca um alarme na hora de tomar o seu remédio."
