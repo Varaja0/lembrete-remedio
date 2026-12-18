@@ -19,6 +19,14 @@ final class Scheduler: ObservableObject {
     @Published var alarmAuthorized = false
     @Published var notificationsAuthorized = false
 
+    // Diagnóstico (aparece na tela principal)
+    @Published var alarmStatusText = "?"
+    @Published var notificationStatusText = "?"
+    @Published var scheduledAlarmCount = 0
+    @Published var lastAlarmError: String?
+    @Published var testAlarmScheduledAt: Date?
+    private var testAlarmID: UUID?
+
     private let center = UNUserNotificationCenter.current()
 
     private init() {}
@@ -41,14 +49,74 @@ final class Scheduler: ObservableObject {
             alarmAuthorized = (state == .authorized)
         } catch {
             alarmAuthorized = false
+            lastAlarmError = "Pedido de permissão falhou: \(error)"
         }
+        await refreshAuthorizationState()
         rescheduleAll()
     }
 
     func refreshAuthorizationState() async {
         let settings = await center.notificationSettings()
         notificationsAuthorized = settings.authorizationStatus == .authorized
-        alarmAuthorized = AlarmManager.shared.authorizationState == .authorized
+        switch settings.authorizationStatus {
+        case .authorized: notificationStatusText = "permitidas"
+        case .denied: notificationStatusText = "negadas"
+        case .notDetermined: notificationStatusText = "ainda não pedidas"
+        default: notificationStatusText = "limitadas"
+        }
+
+        let state = AlarmManager.shared.authorizationState
+        alarmAuthorized = state == .authorized
+        switch state {
+        case .authorized: alarmStatusText = "permitidos"
+        case .denied: alarmStatusText = "negados"
+        case .notDetermined: alarmStatusText = "ainda não pedidos"
+        @unknown default: alarmStatusText = "desconhecido"
+        }
+        scheduledAlarmCount = (try? AlarmManager.shared.alarms.count) ?? 0
+    }
+
+    /// Agenda um alarme avulso daqui a 1 minuto, para testar se o AlarmKit funciona.
+    func scheduleTestAlarm() async {
+        let manager = AlarmManager.shared
+        if manager.authorizationState == .notDetermined {
+            _ = try? await manager.requestAuthorization()
+        }
+        guard manager.authorizationState == .authorized else {
+            lastAlarmError = "Teste não agendado: alarmes sem permissão."
+            await refreshAuthorizationState()
+            return
+        }
+        if let old = testAlarmID { try? manager.cancel(id: old) }
+
+        let fireAt = Date().addingTimeInterval(60)
+        let alert = AlarmPresentation.Alert(
+            title: "💊 Teste do Remedio",
+            stopButton: AlarmButton(text: "Parar", textColor: .white, systemImageName: "stop.circle")
+        )
+        let attributes = AlarmAttributes<MedAlarmMetadata>(
+            presentation: AlarmPresentation(alert: alert),
+            metadata: MedAlarmMetadata(medID: "teste"),
+            tintColor: .green
+        )
+        let config = AlarmManager.AlarmConfiguration<MedAlarmMetadata>(
+            countdownDuration: nil,
+            schedule: .fixed(fireAt),
+            attributes: attributes,
+            stopIntent: nil,
+            secondaryIntent: nil,
+            sound: .default
+        )
+        let id = UUID()
+        do {
+            _ = try await manager.schedule(id: id, configuration: config)
+            testAlarmID = id
+            testAlarmScheduledAt = fireAt
+            lastAlarmError = nil
+        } catch {
+            lastAlarmError = "Teste falhou: \(error)"
+        }
+        await refreshAuthorizationState()
     }
 
     // MARK: - Agendamento
@@ -75,9 +143,16 @@ final class Scheduler: ObservableObject {
     private func rescheduleAlarms() async {
         let manager = AlarmManager.shared
         if let existing = try? manager.alarms {
-            for alarm in existing { try? manager.cancel(id: alarm.id) }
+            for alarm in existing where alarm.id != testAlarmID { try? manager.cancel(id: alarm.id) }
         }
-        guard manager.authorizationState == .authorized else { return }
+        guard manager.authorizationState == .authorized else {
+            if !Store.shared.medications.isEmpty {
+                lastAlarmError = "Alarmes não agendados: sem permissão."
+            }
+            scheduledAlarmCount = 0
+            return
+        }
+        var failure: String?
 
         let everyDay: [Locale.Weekday] = [.sunday, .monday, .tuesday, .wednesday, .thursday, .friday, .saturday]
 
@@ -109,10 +184,12 @@ final class Scheduler: ObservableObject {
                 do {
                     _ = try await manager.schedule(id: UUID(), configuration: config)
                 } catch {
-                    print("Falha ao agendar alarme: \(error)")
+                    failure = "Falha ao agendar \(med.name) \(dose.label): \(error)"
                 }
             }
         }
+        lastAlarmError = failure
+        scheduledAlarmCount = (try? manager.alarms.count) ?? 0
     }
 
     /// Notificações insistentes: depois do alarme, uma a cada X minutos até marcar "Tomei".

@@ -65,6 +65,31 @@ struct ContentView: View {
                         NavigationLink("Histórico") { HistoryView() }
                     }
                 }
+
+                Section {
+                    LabeledContent("Alarmes", value: scheduler.alarmStatusText)
+                    LabeledContent("Notificações", value: scheduler.notificationStatusText)
+                    LabeledContent("Alarmes agendados", value: "\(scheduler.scheduledAlarmCount)")
+                    if let err = scheduler.lastAlarmError {
+                        Text(err).font(.caption).foregroundStyle(.red).textSelection(.enabled)
+                    }
+                    if let at = scheduler.testAlarmScheduledAt, at > now.addingTimeInterval(-120) {
+                        Text("Alarme de teste marcado para \(at.formatted(date: .omitted, time: .standard)). Bloqueie a tela e espere.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    Button("Testar alarme em 1 minuto") {
+                        Task { await scheduler.scheduleTestAlarm() }
+                    }
+                    Button("Abrir Ajustes do app") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            UIApplication.shared.open(url)
+                        }
+                    }
+                } header: {
+                    Text("Diagnóstico")
+                } footer: {
+                    Text("Com o iPhone bloqueado, o alarme aparece em tela cheia. Com o iPhone desbloqueado e em uso, ele aparece no topo da tela.")
+                }
             }
             .navigationTitle("Remédios")
             .toolbar {
