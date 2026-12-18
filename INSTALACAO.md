@@ -1,0 +1,83 @@
+# Como instalar o app Remédio no iPhone
+
+O app não está na App Store. Ele é instalado com o **SideStore**, usando um Apple ID gratuito. Você só vai precisar do PC uma vez, na instalação. Depois disso, tudo é feito no iPhone.
+
+**Requisitos:** iPhone com **iOS 26 ou mais novo** (o alarme usa o AlarmKit) e PC com Windows 10/11 de 64 bits (não serve Windows em ARM).
+
+---
+
+## Parte 1: instalar o SideStore (uma vez só, com o PC)
+
+### No iPhone
+1. Instale o **LocalDevVPN** pela App Store. É ele que deixa o SideStore instalar e renovar apps sem o PC.
+2. Abra o LocalDevVPN e permita adicionar a configuração de VPN.
+
+### No PC
+3. Instale o **iTunes direto do site da Apple** (apple.com/itunes), não o da Microsoft Store.
+4. Baixe e instale o **iloader** (de preferência o instalador `.msi`). O link está em [docs.sidestore.io](https://docs.sidestore.io/docs/installation/prerequisites).
+5. Ligue o iPhone no PC pelo cabo. No iPhone, toque em **Confiar** e digite o código de desbloqueio.
+6. Abra o iloader e entre com o seu **Apple ID**. Pode ser o normal: o iloader não guarda a senha.
+7. Escolha **Install SideStore (Stable)** e espere terminar. O iloader também coloca no iPhone o "pairing file", que o SideStore precisa para funcionar sem o PC.
+
+### De volta ao iPhone
+8. Vá em **Ajustes > Privacidade e Segurança > Modo de Desenvolvedor**, ative e reinicie o iPhone quando ele pedir.
+9. Vá em **Ajustes > Geral > VPN e Gerenciamento de Dispositivos**, toque no seu Apple ID e em **Confiar**.
+10. Abra o **LocalDevVPN** e conecte.
+11. Abra o **SideStore** e entre com o **mesmo Apple ID** do passo 6.
+
+> Se o SideStore pedir o pairing file, ele está em **Arquivos > No Meu iPhone > SideStore > ALTPairingFile.mobiledevicepairing**. Se der erro de "pairing file inválido", abra o iloader no PC, entre em **Manage Pairing File** e clique em **Place**.
+
+---
+
+## Parte 2: instalar o app Remédio
+
+### Levar o IPA para o iPhone
+Escolha um destes jeitos:
+
+- **Pelo PC:** copie o arquivo `dist\Remedio.ipa` para a pasta do **OneDrive** ou do **iCloud Drive**. No iPhone, ele aparece no app **Arquivos**.
+- **Direto no iPhone:** no Safari, entre em [github.com/Varaja0/lembrete-remedio/actions](https://github.com/Varaja0/lembrete-remedio/actions), logado na sua conta, e abra o build mais recente com ✅. Em **Artifacts**, baixe o **Remedio-ipa**. Ele vem como `.zip`: no app Arquivos, toque nele para extrair o `Remedio.ipa`.
+
+### Instalar
+1. Confira se o **LocalDevVPN está conectado**.
+2. No SideStore, vá na aba **My Apps**, toque no **+** lá em cima e escolha o `Remedio.ipa`.
+3. Espere instalar. O app **Remédio** aparece na tela inicial.
+
+### Primeiro uso
+1. Abra o Remédio e toque em **Permitir**. Aceite tanto os **alarmes** quanto as **notificações**: sem as duas permissões, o app não consegue te avisar direito.
+2. Cadastre os remédios e os horários.
+3. Teste: crie um horário para daqui a 2 minutos e confira se o alarme toca, se o botão **Tomei** funciona e se as notificações insistentes param depois de marcar.
+
+---
+
+## Parte 3: renovação automática (importante!)
+
+Com um Apple ID gratuito, **a assinatura dos apps vence a cada 7 dias**. Se vencer, o app não abre mais, e **o alarme não toca**. O SideStore renova a assinatura sem o PC, e dá para deixar isso automático com o app **Atalhos**:
+
+1. Abra o **Atalhos** e vá na aba **Automação**.
+2. Toque em **+** > **Hora do Dia**.
+3. Escolha um horário em que o iPhone costuma estar desbloqueado e no Wi-Fi (por exemplo, 12:00), marque **Diariamente** e selecione **Executar Imediatamente**. Assim ele não pede confirmação.
+4. Toque em **Seguinte** > **Nova Automação em Branco**.
+5. Adicione a ação **Abrir App** e escolha **LocalDevVPN**. Isso garante que a VPN esteja ligada.
+6. Adicione a ação **Aguardar** com 5 segundos.
+7. Adicione a ação do SideStore **Refresh All Apps** (Atualizar todos os apps). Procure por "SideStore" na lista de ações.
+8. Salve.
+
+Pronto: todo dia ele renova sozinho, bem antes dos 7 dias vencerem.
+
+**Rede de segurança:** o próprio app Remédio avisa por notificação **24 horas e 2 horas antes** de a assinatura vencer, e mostra a data de validade na tela principal. Se receber esse aviso, abra o LocalDevVPN, depois o SideStore, e toque em **Refresh All**.
+
+---
+
+## Atualizar o app depois de uma mudança no código
+
+Cada push na branch `main` gera um IPA novo no GitHub Actions. Para atualizar, baixe o IPA novo e instale de novo pelo SideStore (aba **My Apps** > **+**). Os remédios e o histórico continuam lá.
+
+## Limites do Apple ID gratuito
+- No máximo **3 apps** instalados por sideload ao mesmo tempo, contando o próprio SideStore.
+- No máximo **10 App IDs** novos por semana. Reinstalar o mesmo app não gasta outro.
+- Assinatura válida por **7 dias**. Por isso existe a Parte 3.
+
+## Problemas comuns
+- **Erro ao instalar ou renovar:** confira se o LocalDevVPN está conectado e se o Wi-Fi está ligado. Feche e abra de novo o SideStore e o LocalDevVPN.
+- **O app não abre ("não está mais disponível"):** a assinatura venceu. Conecte o LocalDevVPN e toque em **Refresh All** no SideStore.
+- **O alarme não toca:** veja em **Ajustes > Remédio** se os alarmes e as notificações estão permitidos.
