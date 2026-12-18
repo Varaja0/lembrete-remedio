@@ -16,9 +16,10 @@ App iOS pessoal do Gabriel para lembrar de tomar remédio. Ele é instalado por 
 - `.github/workflows/build.yml`: gera o projeto, compila sem assinatura e publica o `Remedio.ipa` como artefato
 
 ## Status
-O código foi escrito sem compilador (não tem macOS disponível) e **ainda não foi compilado**. Próximos passos:
-1. Criar o repositório no GitHub (recomendado público, para os minutos de macOS saírem de graça) e dar push.
-2. Rodar o workflow e corrigir os erros de compilação (as assinaturas da API do AlarmKit são as mais prováveis de precisar de ajuste) até o artefato IPA sair.
-3. Escrever o guia de instalação com SideStore + uma automação do app Atalhos que roda "Atualizar tudo" automaticamente.
+Repositório: https://github.com/Varaja0/lembrete-remedio (público). Em 2026-12-18 o primeiro build passou (Xcode 26.6, sem warnings) e gerou o `Remedio.ipa` como artefato do workflow. O app ainda não foi testado num iPhone.
+
+Próximos passos:
+1. Escrever o guia de instalação com SideStore + uma automação do app Atalhos que roda "Atualizar tudo" automaticamente.
+2. Instalar no iPhone e testar alarme, notificações e o botão "Tomei".
 
 Comunique-se com o Gabriel em português do Brasil.
