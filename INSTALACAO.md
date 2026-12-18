@@ -34,6 +34,13 @@ O app não está na App Store. Ele é instalado com o **SideStore**, usando um A
 >
 > Daqui em diante, onde este guia diz "LocalDevVPN conectado", leia "túnel do WireGuard ligado".
 
+> **Erro ao entrar no SideStore: "ADI native error (-45063)"?** É um problema do SideStore com a Apple desde 20/11/2026. Não fique tentando de novo, e se ele oferecer revogar certificados, escolha **Continue Without Revoking**. O contorno que funcionou:
+> 1. **Settings > User Customizations**: desligue **On-Device Anisette**. Feche o SideStore por completo e abra de novo.
+> 2. **Settings > Anisette Servers**: escolha **SideStore (New)** e desligue **Auto Rotation** (no fim da lista).
+> 3. **User Customizations > Anisette Client Configuration > Remote Server Sync**: toque em **Fetch** e depois em **Save as Overrides**. Nunca use "Reset to Defaults" nessa tela.
+> 4. **User Customizations > Reset adi.pb**: deixe **Keep Headers** marcado e toque em **Reset & Sign Out**.
+> 5. Feche o SideStore por completo, abra e entre uma vez só. Se falhar, troque o servidor para `mac-ani.jkcoxson.com` e repita os passos 3 a 5.
+
 > Se o SideStore pedir o pairing file, ele está em **Arquivos > No Meu iPhone > SideStore > ALTPairingFile.mobiledevicepairing**. Se der erro de "pairing file inválido", abra o iloader no PC, entre em **Manage Pairing File** e clique em **Place**.
 
 ---
