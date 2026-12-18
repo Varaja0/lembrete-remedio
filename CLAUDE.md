@@ -13,13 +13,13 @@ App iOS pessoal do Gabriel para lembrar de tomar remédio. Ele é instalado por 
 ## Estrutura
 - `project.yml`: spec do XcodeGen (o `.xcodeproj` não é versionado)
 - `Remedio/`: código SwiftUI
+- `INSTALACAO.md`: guia de instalação no iPhone
 - `.github/workflows/build.yml`: gera o projeto, compila sem assinatura e publica o `Remedio.ipa` como artefato
 
 ## Status
 Repositório: https://github.com/Varaja0/lembrete-remedio (público). Em 2026-12-18 o primeiro build passou (Xcode 26.6, sem warnings) e gerou o `Remedio.ipa` como artefato do workflow. O app ainda não foi testado num iPhone.
 
 Próximos passos:
-1. Escrever o guia de instalação com SideStore + uma automação do app Atalhos que roda "Atualizar tudo" automaticamente.
-2. Instalar no iPhone e testar alarme, notificações e o botão "Tomei".
+1. Instalar no iPhone seguindo `INSTALACAO.md` (SideStore via iloader + LocalDevVPN, automação diária no Atalhos) e testar alarme, notificações e o botão "Tomei".
 
 Comunique-se com o Gabriel em português do Brasil.
