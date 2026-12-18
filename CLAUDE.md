@@ -17,7 +17,7 @@ App iOS pessoal do Gabriel para lembrar de tomar remédio. Ele é instalado por 
 - `.github/workflows/build.yml`: gera o projeto, compila sem assinatura e publica o `Remedio.ipa` como artefato
 
 ## Status
-Repositório: https://github.com/Varaja0/lembrete-remedio (público). Em 2026-12-18 o primeiro build passou (Xcode 26.6, sem warnings) e gerou o `Remedio.ipa` como artefato do workflow. O app ainda não foi testado num iPhone.
+Repositório: https://github.com/Varaja0/lembrete-remedio (público). Em 2026-12-18 o primeiro build passou (Xcode 26.6, sem warnings) e gerou o `Remedio.ipa` como artefato do workflow. Em 2026-12-18 o app foi instalado no iPhone 15 Pro do Gabriel (iOS 26.4.2) pelo SideStore, usando WireGuard + EMProxy (o LocalDevVPN não está na App Store do Brasil). O nome de exibição é "Remedio", sem acento, porque a Apple recusa "é" no nome do App ID.
 
 Próximos passos:
 1. Instalar no iPhone seguindo `INSTALACAO.md` (SideStore via iloader + LocalDevVPN, automação diária no Atalhos) e testar alarme, notificações e o botão "Tomei".
