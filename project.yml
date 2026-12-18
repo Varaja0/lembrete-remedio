@@ -17,6 +17,7 @@ targets:
     platform: iOS
     sources:
       - Remedio
+    # O Xcode não reconhece a chave INFOPLIST_KEY_ do AlarmKit, então ela
     # vai num Info.plist gerado pelo XcodeGen (mesclado com o gerado pelo Xcode).
     info:
       path: Support/Info.plist
