@@ -25,6 +25,15 @@ O app não está na App Store. Ele é instalado com o **SideStore**, usando um A
 10. Abra o **LocalDevVPN** e conecte.
 11. Abra o **SideStore** e entre com o **mesmo Apple ID** do passo 6.
 
+> **LocalDevVPN "não disponível na sua região"?** Ele sumiu da App Store do Brasil. Use o **WireGuard** no lugar:
+> 1. Instale o **WireGuard** pela App Store (desenvolvedor: WireGuard Development Team).
+> 2. No SideStore: **Settings > User Customizations > Export WireGuard Config** e abra o arquivo no WireGuard para importar o túnel.
+> 3. No SideStore: **Settings > User Customizations > EMProxy (WireGuard) Server** ligado. Feche e abra o SideStore de novo.
+> 4. No SideStore: **Settings > Developer Options > Start EMProxy**.
+> 5. No WireGuard, ligue o túnel do SideStore. Para ele ficar sempre ligado, edite o túnel e ative **Sob Demanda** em Wi-Fi e Celular.
+>
+> Daqui em diante, onde este guia diz "LocalDevVPN conectado", leia "túnel do WireGuard ligado".
+
 > Se o SideStore pedir o pairing file, ele está em **Arquivos > No Meu iPhone > SideStore > ALTPairingFile.mobiledevicepairing**. Se der erro de "pairing file inválido", abra o iloader no PC, entre em **Manage Pairing File** e clique em **Place**.
 
 ---
