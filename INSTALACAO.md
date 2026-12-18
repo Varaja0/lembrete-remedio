@@ -43,7 +43,7 @@ O app não está na App Store. Ele é instalado com o **SideStore**, usando um A
 ### Levar o IPA para o iPhone
 Escolha um destes jeitos:
 
-- **Pelo PC:** copie o arquivo `dist\Remedio.ipa` para a pasta do **OneDrive** ou do **iCloud Drive**. No iPhone, ele aparece no app **Arquivos**.
+- **Pelo cabo, com o iTunes (sem nuvem):** ligue o iPhone no PC e abra o iTunes. Clique no ícone do iPhone e depois em **Compartilhamento de Arquivos** (ou **Arquivos**). Escolha **SideStore** e arraste o `Remedio.ipa` (está em `Documentos\Remedio IPA`) para a lista de documentos dele. No iPhone, o arquivo aparece em **Arquivos > No Meu iPhone > SideStore**.
 - **Direto no iPhone:** no Safari, entre em [github.com/Varaja0/lembrete-remedio/actions](https://github.com/Varaja0/lembrete-remedio/actions), logado na sua conta, e abra o build mais recente com ✅. Em **Artifacts**, baixe o **Remedio-ipa**. Ele vem como `.zip`: no app Arquivos, toque nele para extrair o `Remedio.ipa`.
 
 ### Instalar
