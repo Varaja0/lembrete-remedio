@@ -9,7 +9,7 @@ O app não está na App Store. Ele é instalado com o **SideStore**, usando um A
 ## Parte 1: instalar o SideStore (uma vez só, com o PC)
 
 ### No iPhone
-1. Instale o **LocalDevVPN** pela App Store. É ele que deixa o SideStore instalar e renovar apps sem o PC.
+1. Instale o **LocalDevVPN** pela App Store: [apps.apple.com/app/id6755608044](https://apps.apple.com/app/id6755608044) (desenvolvedor: Coxson Engineering). É ele que deixa o SideStore instalar e renovar apps sem o PC.
 2. Abra o LocalDevVPN e permita adicionar a configuração de VPN.
 
 ### No PC
